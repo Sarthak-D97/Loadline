@@ -1,0 +1,313 @@
+// Loadline data model.
+// Enumerations are stored as strings (see src/lib/types.ts) so the same schema
+// runs on SQLite locally and Postgres in rollout: change `provider` and DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// One tree for the whole organization: ORG > CENTRE > DEPARTMENT > TEAM > TEAM...
+model OrgUnit {
+  id       String  @id @default(cuid())
+  code     String  @unique
+  name     String
+  type     String // ORG | CENTRE | DEPARTMENT | TEAM
+  parentId String?
+  parent   OrgUnit?  @relation("tree", fields: [parentId], references: [id])
+  children OrgUnit[] @relation("tree")
+  /// Materialized path of ids, "/a/b/c/". Descendants of X are `path startsWith X.path`.
+  path     String
+  headId   String?
+  head     User?   @relation("heads", fields: [headId], references: [id])
+
+  memberships Membership[]
+  tasks       Task[]
+  projects    Project[]
+  requests    ResourceRequest[]
+  residents   User[]            @relation("centre")
+  holidays    Holiday[]
+
+  @@index([path])
+  @@index([parentId])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  title        String   @default("")
+  passwordHash String
+  role         String   @default("EMPLOYEE") // ADMIN | EXECUTIVE | PLANNER | MANAGER | LEAD | EMPLOYEE
+  active       Boolean  @default(true)
+  /// Hours per weekday, Monday first: "8,8,8,8,8,0,0"
+  workHours    String   @default("8,8,8,8,8,0,0")
+  joinedAt     DateTime @default(now())
+
+  /// Home centre: decides which public holidays apply.
+  centreId  String?
+  centre    OrgUnit? @relation("centre", fields: [centreId], references: [id])
+  /// Primary reporting line. Team leads form the dotted line through Membership.
+  managerId String?
+  manager   User?    @relation("reports", fields: [managerId], references: [id])
+  reports   User[]   @relation("reports")
+
+  heads         OrgUnit[]         @relation("heads")
+  memberships   Membership[]
+  skills        UserSkill[]
+  tasks         Task[]            @relation("assignee")
+  created       Task[]            @relation("creator")
+  events        TaskEvent[]
+  leaves        Leave[]           @relation("leaveUser")
+  leaveDecided  Leave[]           @relation("leaveApprover")
+  entries       TimeEntry[]
+  timesheets    Timesheet[]       @relation("sheetUser")
+  sheetsDecided Timesheet[]       @relation("sheetApprover")
+  notifications Notification[]
+  projects      Project[]
+  requestsMade  ResourceRequest[] @relation("requester")
+  requestsFor   ResourceRequest[] @relation("proposed")
+  audits        AuditLog[]
+
+  @@index([managerId])
+  @@index([centreId])
+}
+
+/// A person's place in a unit. `share` is the percentage of their capacity that unit gets.
+model Membership {
+  id     String  @id @default(cuid())
+  userId String
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unitId String
+  unit   OrgUnit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  share  Int     @default(100)
+
+  @@unique([userId, unitId])
+  @@index([unitId])
+}
+
+model Skill {
+  id       String      @id @default(cuid())
+  name     String      @unique
+  category String      @default("General")
+  users    UserSkill[]
+  tasks    TaskSkill[]
+  requests ResourceRequest[]
+}
+
+model UserSkill {
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  level   Int    @default(3) // 1..5
+
+  @@id([userId, skillId])
+  @@index([skillId])
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  description String    @default("")
+  status      String    @default("ACTIVE") // ACTIVE | ON_HOLD | DONE
+  unitId      String
+  unit        OrgUnit   @relation(fields: [unitId], references: [id])
+  ownerId     String?
+  owner       User?     @relation(fields: [ownerId], references: [id])
+  startDate   DateTime?
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+  tasks       Task[]
+
+  @@index([unitId])
+}
+
+model Task {
+  id            String    @id @default(cuid())
+  key           String    @unique // "OPS-142"
+  title         String
+  description   String    @default("")
+  status        String    @default("TODO") // BACKLOG | TODO | IN_PROGRESS | IN_REVIEW | BLOCKED | DONE | CANCELLED
+  priority      String    @default("MEDIUM") // URGENT | HIGH | MEDIUM | LOW
+  estimateHours Float     @default(0)
+  startDate     DateTime?
+  dueDate       DateTime?
+  completedAt   DateTime?
+  /// Set on completion: finished on or before the due date.
+  onTime        Boolean?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id])
+  unitId     String
+  unit       OrgUnit  @relation(fields: [unitId], references: [id])
+  assigneeId String?
+  assignee   User?    @relation("assignee", fields: [assigneeId], references: [id])
+  creatorId  String?
+  creator    User?    @relation("creator", fields: [creatorId], references: [id])
+
+  skills  TaskSkill[]
+  events  TaskEvent[]
+  entries TimeEntry[]
+
+  @@index([assigneeId, status])
+  @@index([unitId, status])
+  @@index([projectId])
+  @@index([dueDate])
+}
+
+model TaskSkill {
+  taskId  String
+  task    Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, skillId])
+}
+
+/// Complete task history: every change and comment, with actor and time.
+model TaskEvent {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  type      String // CREATED | STATUS | ASSIGNED | ESTIMATE | DUE | PRIORITY | COMMENT
+  fromValue String?
+  toValue   String?
+  note      String?
+  /// JSON for ASSIGNED: { recommendedId, score, override }
+  meta      String?
+  createdAt DateTime @default(now())
+
+  @@index([taskId, createdAt])
+  @@index([type, createdAt])
+}
+
+model Leave {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation("leaveUser", fields: [userId], references: [id], onDelete: Cascade)
+  type         String    @default("CASUAL") // CASUAL | SICK | EARNED | COMP_OFF
+  startDate    DateTime
+  endDate      DateTime
+  halfDay      Boolean   @default(false)
+  reason       String    @default("")
+  status       String    @default("PENDING") // PENDING | APPROVED | REJECTED | CANCELLED
+  approverId   String?
+  approver     User?     @relation("leaveApprover", fields: [approverId], references: [id])
+  decidedAt    DateTime?
+  decisionNote String?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId, status])
+  @@index([startDate, endDate])
+}
+
+model Holiday {
+  id       String   @id @default(cuid())
+  date     DateTime
+  name     String
+  /// Null applies to every centre.
+  centreId String?
+  centre   OrgUnit? @relation(fields: [centreId], references: [id], onDelete: Cascade)
+
+  @@index([date])
+}
+
+model TimeEntry {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId   String?
+  task     Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  /// Used when taskId is null: MEETING | ADMIN | SUPPORT | TRAINING
+  category String?
+  date     DateTime
+  hours    Float
+  note     String?
+
+  @@index([userId, date])
+  @@index([taskId])
+}
+
+model Timesheet {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation("sheetUser", fields: [userId], references: [id], onDelete: Cascade)
+  weekStart   DateTime // Monday
+  status      String    @default("DRAFT") // DRAFT | SUBMITTED | APPROVED | RETURNED
+  submittedAt DateTime?
+  approverId  String?
+  approver    User?     @relation("sheetApprover", fields: [approverId], references: [id])
+  decidedAt   DateTime?
+  note        String?
+
+  @@unique([userId, weekStart])
+  @@index([status])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String // OVERLOAD | UNDERLOAD | AT_RISK | OVERDUE | ASSIGNED | TIMESHEET | LEAVE | LOAD_FLAG | REQUEST | SUSTAINED
+  severity  String    @default("INFO") // INFO | WARN | CRIT
+  title     String
+  body      String    @default("")
+  href      String    @default("")
+  /// Stable key for computed alerts so they are raised once and cleared when the condition ends.
+  dedupeKey String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, readAt])
+}
+
+/// A team asking for a person or skill from elsewhere in the organization.
+model ResourceRequest {
+  id             String   @id @default(cuid())
+  requesterId    String
+  requester      User     @relation("requester", fields: [requesterId], references: [id])
+  unitId         String
+  unit           OrgUnit  @relation(fields: [unitId], references: [id])
+  skillId        String?
+  skill          Skill?   @relation(fields: [skillId], references: [id])
+  hours          Float
+  startDate      DateTime
+  endDate        DateTime
+  note           String   @default("")
+  status         String   @default("OPEN") // OPEN | FULFILLED | DECLINED | CANCELLED
+  proposedUserId String?
+  proposedUser   User?    @relation("proposed", fields: [proposedUserId], references: [id])
+  decisionNote   String?
+  createdAt      DateTime @default(now())
+
+  @@index([status])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  summary   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Setting {
+  key   String @id
+  value String
+}

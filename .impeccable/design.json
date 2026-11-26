@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-20T15:04:47+00:00",
+  "title": "Design System: Loadline",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Graphite",
+        "canonical": "#18211d",
+        "oklch": "oklch(23.7% 0.015 166)",
+        "tonalRamp": [
+          "oklch(15% 0.015 166)",
+          "oklch(26% 0.015 166)",
+          "oklch(38% 0.015 166)",
+          "oklch(50% 0.015 166)",
+          "oklch(62% 0.015 166)",
+          "oklch(74% 0.015 166)",
+          "oklch(85% 0.015 166)",
+          "oklch(95% 0.015 166)"
+        ]
+      },
+      "ink-2": {
+        "role": "primary",
+        "displayName": "Graphite 2",
+        "canonical": "#47524c",
+        "oklch": "oklch(42.7% 0.017 162)",
+        "tonalRamp": [
+          "oklch(15% 0.017 162)",
+          "oklch(26% 0.017 162)",
+          "oklch(38% 0.017 162)",
+          "oklch(50% 0.017 162)",
+          "oklch(62% 0.017 162)",
+          "oklch(74% 0.017 162)",
+          "oklch(85% 0.017 162)",
+          "oklch(95% 0.017 162)"
+        ]
+      },
+      "ink-3": {
+        "role": "primary",
+        "displayName": "Graphite 3",
+        "canonical": "#5f6963",
+        "oklch": "oklch(51.0% 0.015 160)",
+        "tonalRamp": [
+          "oklch(15% 0.015 160)",
+          "oklch(26% 0.015 160)",
+          "oklch(38% 0.015 160)",
+          "oklch(50% 0.015 160)",
+          "oklch(62% 0.015 160)",
+          "oklch(74% 0.015 160)",
+          "oklch(85% 0.015 160)",
+          "oklch(95% 0.015 160)"
+        ]
+      },
+      "redline": {
+        "role": "secondary",
+        "displayName": "Redline",
+        "canonical": "#d63a1f",
+        "oklch": "oklch(58.1% 0.197 32)",
+        "tonalRamp": [
+          "oklch(15% 0.197 32)",
+          "oklch(26% 0.197 32)",
+          "oklch(38% 0.197 32)",
+          "oklch(50% 0.197 32)",
+          "oklch(62% 0.197 32)",
+          "oklch(74% 0.197 32)",
+          "oklch(85% 0.197 32)",
+          "oklch(95% 0.197 32)"
+        ]
+      },
+      "redline-ink": {
+        "role": "secondary",
+        "displayName": "Redline Ink",
+        "canonical": "#b42a12",
+        "oklch": "oklch(50.6% 0.178 32)",
+        "tonalRamp": [
+          "oklch(15% 0.178 32)",
+          "oklch(26% 0.178 32)",
+          "oklch(38% 0.178 32)",
+          "oklch(50% 0.178 32)",
+          "oklch(62% 0.178 32)",
+          "oklch(74% 0.178 32)",
+          "oklch(85% 0.178 32)",
+          "oklch(95% 0.178 32)"
+        ]
+      },
+      "redline-wash": {
+        "role": "secondary",
+        "displayName": "Redline Wash",
+        "canonical": "#fbe9e4",
+        "oklch": "oklch(94.7% 0.021 36)",
+        "tonalRamp": [
+          "oklch(15% 0.021 36)",
+          "oklch(26% 0.021 36)",
+          "oklch(38% 0.021 36)",
+          "oklch(50% 0.021 36)",
+          "oklch(62% 0.021 36)",
+          "oklch(74% 0.021 36)",
+          "oklch(85% 0.021 36)",
+          "oklch(95% 0.021 36)"
+        ]
+      },
+      "plate": {
+        "role": "tertiary",
+        "displayName": "Plate Yellow",
+        "canonical": "#f2c200",
+        "oklch": "oklch(83.3% 0.170 91)",
+        "tonalRamp": [
+          "oklch(15% 0.170 91)",
+          "oklch(26% 0.170 91)",
+          "oklch(38% 0.170 91)",
+          "oklch(50% 0.170 91)",
+          "oklch(62% 0.170 91)",
+          "oklch(74% 0.170 91)",
+          "oklch(85% 0.170 91)",
+          "oklch(95% 0.170 91)"
+        ]
+      },
+      "plate-deep": {
+        "role": "tertiary",
+        "displayName": "Plate Deep",
+        "canonical": "#dcae00",
+        "oklch": "oklch(77.1% 0.157 89)",
+        "tonalRamp": [
+          "oklch(15% 0.157 89)",
+          "oklch(26% 0.157 89)",
+          "oklch(38% 0.157 89)",
+          "oklch(50% 0.157 89)",
+          "oklch(62% 0.157 89)",
+          "oklch(74% 0.157 89)",
+          "oklch(85% 0.157 89)",
+          "oklch(95% 0.157 89)"
+        ]
+      },
+      "plate-wash": {
+        "role": "tertiary",
+        "displayName": "Plate Wash",
+        "canonical": "#fbf2cc",
+        "oklch": "oklch(95.9% 0.050 96)",
+        "tonalRamp": [
+          "oklch(15% 0.050 96)",
+          "oklch(26% 0.050 96)",
+          "oklch(38% 0.050 96)",
+          "oklch(50% 0.050 96)",
+          "oklch(62% 0.050 96)",
+          "oklch(74% 0.050 96)",
+          "oklch(85% 0.050 96)",
+          "oklch(95% 0.050 96)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Drafting Film",
+        "canonical": "#f3f4ef",
+        "oklch": "oklch(96.5% 0.007 116)",
+        "tonalRamp": [
+          "oklch(15% 0.007 116)",
+          "oklch(26% 0.007 116)",
+          "oklch(38% 0.007 116)",
+          "oklch(50% 0.007 116)",
+          "oklch(62% 0.007 116)",
+          "oklch(74% 0.007 116)",
+          "oklch(85% 0.007 116)",
+          "oklch(95% 0.007 116)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#fbfbf8",
+        "oklch": "oklch(98.7% 0.004 106)",
+        "tonalRamp": [
+          "oklch(15% 0.004 106)",
+          "oklch(26% 0.004 106)",
+          "oklch(38% 0.004 106)",
+          "oklch(50% 0.004 106)",
+          "oklch(62% 0.004 106)",
+          "oklch(74% 0.004 106)",
+          "oklch(85% 0.004 106)",
+          "oklch(95% 0.004 106)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail",
+        "canonical": "#e8eae3",
+        "oklch": "oklch(93.4% 0.010 120)",
+        "tonalRamp": [
+          "oklch(15% 0.010 120)",
+          "oklch(26% 0.010 120)",
+          "oklch(38% 0.010 120)",
+          "oklch(50% 0.010 120)",
+          "oklch(62% 0.010 120)",
+          "oklch(74% 0.010 120)",
+          "oklch(85% 0.010 120)",
+          "oklch(95% 0.010 120)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#cdd1c7",
+        "oklch": "oklch(85.5% 0.014 125)",
+        "tonalRamp": [
+          "oklch(15% 0.014 125)",
+          "oklch(26% 0.014 125)",
+          "oklch(38% 0.014 125)",
+          "oklch(50% 0.014 125)",
+          "oklch(62% 0.014 125)",
+          "oklch(74% 0.014 125)",
+          "oklch(85% 0.014 125)",
+          "oklch(95% 0.014 125)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#8f968c",
+        "oklch": "oklch(66.4% 0.017 136)",
+        "tonalRamp": [
+          "oklch(15% 0.017 136)",
+          "oklch(26% 0.017 136)",
+          "oklch(38% 0.017 136)",
+          "oklch(50% 0.017 136)",
+          "oklch(62% 0.017 136)",
+          "oklch(74% 0.017 136)",
+          "oklch(85% 0.017 136)",
+          "oklch(95% 0.017 136)"
+        ]
+      },
+      "planned": {
+        "role": "neutral",
+        "displayName": "Planned Grey",
+        "canonical": "#b7bdb3",
+        "oklch": "oklch(79.1% 0.015 133)",
+        "tonalRamp": [
+          "oklch(15% 0.015 133)",
+          "oklch(26% 0.015 133)",
+          "oklch(38% 0.015 133)",
+          "oklch(50% 0.015 133)",
+          "oklch(62% 0.015 133)",
+          "oklch(74% 0.015 133)",
+          "oklch(85% 0.015 133)",
+          "oklch(95% 0.015 133)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The sign-in page statement only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The page title inside the title block. One per page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base size for prose, held to 72ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Working size for tables, buttons, fields, navigation and list rows."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, column headings, tags, secondary lines. Sentence case."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Summary values in the title block, semi-condensed with tabular figures."
+      },
+      "num": {
+        "displayName": "Number",
+        "purpose": "Every number, date and id at any size."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-overlay",
+        "value": "0 1px 2px rgb(24 33 29 / 0.08), 0 12px 28px -10px rgb(24 33 29 / 0.3)",
+        "purpose": "Dialogs and the command palette only. Nothing on the sheet casts a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Load bars rising and the assignment preview."
+      },
+      {
+        "name": "state",
+        "value": "100ms to 200ms",
+        "purpose": "Hover, focus, press and disclosure transitions (button colour 150ms, press 100ms, nav hover 120ms)."
+      },
+      {
+        "name": "lc-rise",
+        "value": "520ms ease-out-expo, 14ms stagger per column, runs once",
+        "purpose": "Load bars grow from the baseline on first paint."
+      },
+      {
+        "name": "lc-preview",
+        "value": "height and bottom 180ms ease-out-expo",
+        "purpose": "The proposed assignment redraws on a candidate's load line."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 0.01ms",
+        "purpose": "Applied globally under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default action. Sheet fill, strong rule border, 2px corner.",
+      "html": "<button class=\"ds-btn\">Find an owner</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, transform 100ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } "
+    },
+    {
+      "name": "Plate Button",
+      "kind": "button",
+      "refersTo": "button-plate",
+      "description": "The one next action on a screen. Plate yellow with a graphite border.",
+      "html": "<button class=\"ds-btn ds-btn-plate\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg>Assign work</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, transform 100ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-btn-plate { background: var(--color-plate); border-color: var(--color-ink); } .ds-btn-plate:hover { background: var(--color-plate-deep); }"
+    },
+    {
+      "name": "Quiet and Danger Buttons",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Quiet for low-weight actions. Danger for destructive ones.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Cancel</button> <button class=\"ds-btn ds-btn-danger\">Delete unit</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, transform 100ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-btn-quiet { border-color: transparent; background: transparent; } .ds-btn-quiet:hover { background: var(--color-rail); border-color: transparent; } .ds-btn-danger { color: var(--color-redline-ink); border-color: var(--color-redline-ink); } .ds-btn-danger:hover { background: var(--color-redline-wash); border-color: var(--color-redline-ink); }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text field with its label above.",
+      "html": "<label class=\"ds-label\" for=\"ds-est\">Estimate in hours</label><input id=\"ds-est\" class=\"ds-field\" placeholder=\"For example: 12\" />",
+      "css": ".ds-label { display: block; margin-bottom: 0.25rem; color: var(--color-ink-2); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; } .ds-field { display: block; width: 16rem; height: 2rem; padding: 0 0.625rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; transition: border-color 150ms; } .ds-field:hover { border-color: var(--color-ink-2); } .ds-field:focus-visible { border-color: var(--color-ink); outline: 2px solid var(--color-ink); outline-offset: 0; } .ds-field::placeholder { color: var(--color-ink-3); }"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Default, over a limit, pending (dashed), worth noticing (ink), settled (solid).",
+      "html": "<span class=\"ds-tag\">Current owner</span> <span class=\"ds-tag ds-tag-over\">At risk</span> <span class=\"ds-tag ds-tag-watch\">Pending</span> <span class=\"ds-tag ds-tag-ink\">Watch</span> <span class=\"ds-tag ds-tag-solid\">Recommended</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; height: 1.25rem; padding: 0 0.375rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; color: var(--color-ink-2); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; line-height: 1; white-space: nowrap; } .ds-tag-over { border-color: var(--color-redline-ink); background: var(--color-redline-wash); color: var(--color-redline-ink); } .ds-tag-watch { border-style: dashed; border-color: var(--color-ink-2); color: var(--color-ink); } .ds-tag-ink { border-color: var(--color-ink); color: var(--color-ink); } .ds-tag-solid { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-sheet); }"
+    },
+    {
+      "name": "Navigation Items",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Rail rows. The current page is solid graphite; counts are ink badges.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-nav-item\" aria-current=\"page\" href=\"#\">Load</a><a class=\"ds-nav-item\" href=\"#\">Tasks</a><a class=\"ds-nav-item\" href=\"#\"><span style=\"flex:1\">Approvals</span><span class=\"ds-nav-count\">7</span></a></nav>",
+      "css": ".ds-rail { width: 14rem; padding: 0.5rem; background: var(--color-rail); border-right: 1px solid var(--color-rule-strong); } .ds-nav-item { display: flex; align-items: center; gap: 0.5rem; height: 1.875rem; padding: 0 0.5rem; border-radius: 2px; color: var(--color-ink-2); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; text-decoration: none; transition: background-color 120ms; } .ds-nav-item:hover { background: rgb(24 33 29 / 0.06); color: var(--color-ink); } .ds-nav-item:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-nav-item[aria-current=page] { background: var(--color-ink); color: var(--color-sheet); font-weight: 600; } .ds-nav-count { padding: 0 0.25rem; border-radius: 2px; background: var(--color-ink); color: var(--color-sheet); font-family: var(--font-cond); font-size: 0.75rem; font-weight: 700; line-height: 1rem; }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-block",
+      "description": "Opens every page: what is shown, the period, what it adds up to, and the one action.",
+      "html": "<header class=\"ds-tb\"><div class=\"ds-tb-cell ds-tb-title\"><h1>Platform</h1><p>Team load · 16 to 29 Nov</p></div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Capacity</span><span class=\"ds-tb-value\">484h</span></div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Committed</span><span class=\"ds-tb-value\">421h</span></div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Over the line</span><span class=\"ds-tb-value ds-tb-over\">2 of 8</span></div></header>",
+      "css": ".ds-tb { display: flex; flex-wrap: wrap; overflow: hidden; border: 1px solid var(--color-ink); background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); } .ds-tb-cell { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.125rem; min-height: 3.75rem; padding: 0.625rem 0.875rem; box-shadow: 1px 0 0 var(--color-rule), 0 1px 0 var(--color-rule); } .ds-tb-title { flex: 2 1 14rem; justify-content: center; } .ds-tb-title h1 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.75rem; letter-spacing: -0.01em; } .ds-tb-title p { margin: 0; font-size: 0.8125rem; color: var(--color-ink-2); } .ds-tb-label { color: var(--color-ink-3); font-size: 0.75rem; line-height: 1rem; white-space: nowrap; } .ds-tb-value { font-family: var(--font-cond); font-variant-numeric: tabular-nums; font-size: 1.1875rem; font-weight: 600; line-height: 1.5rem; } .ds-tb-over { color: var(--color-redline-ink); }"
+    },
+    {
+      "name": "Load Chart Row",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "One person across ten days: logged ink, planned grey, the 1.5px capacity line, red hatch above it, grey hatch for leave, narrow weekends.",
+      "html": "<div class=\"ds-lc-row\"><div class=\"ds-lc-name\"><span>Kabir Shah</span><small>Senior Backend Engineer</small></div><div class=\"ds-lc-days\"><div class=\"ds-lc-cell\"><div class=\"ds-lc-fill ds-lc-logged\" style=\"height:66.67%\"></div><div class=\"ds-lc-cap\" style=\"bottom:66.67%\"></div></div><div class=\"ds-lc-cell\"><div class=\"ds-lc-fill ds-lc-logged\" style=\"height:58.33%\"></div><div class=\"ds-lc-cap\" style=\"bottom:66.67%\"></div></div><div class=\"ds-lc-cell\"><div class=\"ds-lc-fill ds-lc-logged\" style=\"height:66.67%\"></div><div class=\"ds-lc-fill ds-lc-over\" style=\"bottom:66.67%;height:16.67%\"></div><div class=\"ds-lc-cap\" style=\"bottom:66.67%\"></div></div><div class=\"ds-lc-cell\"><div class=\"ds-lc-fill ds-lc-planned\" style=\"height:50.00%\"></div><div class=\"ds-lc-cap\" style=\"bottom:66.67%\"></div></div><div class=\"ds-lc-cell\"><div class=\"ds-lc-fill ds-lc-planned\" style=\"height:66.67%\"></div><div class=\"ds-lc-fill ds-lc-over\" style=\"bottom:66.67%;height:25.00%\"></div><div class=\"ds-lc-cap\" style=\"bottom:66.67%\"></div></div><div class=\"ds-lc-cell ds-lc-weekend\"></div><div class=\"ds-lc-cell ds-lc-weekend\"></div><div class=\"ds-lc-cell\"><div class=\"ds-lc-fill ds-lc-planned\" style=\"height:41.67%\"></div><div class=\"ds-lc-cap\" style=\"bottom:66.67%\"></div></div><div class=\"ds-lc-cell ds-lc-off\"><span class=\"ds-lc-letter\">L</span></div><div class=\"ds-lc-cell\"><div class=\"ds-lc-fill ds-lc-planned\" style=\"height:33.33%\"></div><div class=\"ds-lc-cap\" style=\"bottom:33.33%\"></div></div></div><div class=\"ds-lc-total\"><b>122%</b><small>23h over</small></div></div>",
+      "css": ".ds-lc-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 6rem; border: 1px solid var(--color-rule-strong); background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); } .ds-lc-name { display: flex; flex-direction: column; justify-content: center; padding: 0 0.875rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; } .ds-lc-name small { font-size: 0.75rem; font-weight: 400; color: var(--color-ink-3); } .ds-lc-days { display: grid; grid-template-columns: repeat(5, minmax(1.75rem, 1fr)) repeat(2, minmax(0.75rem, 0.4fr)) repeat(3, minmax(1.75rem, 1fr)); } .ds-lc-cell { position: relative; height: 2.75rem; border-left: 1px solid var(--color-rule); } .ds-lc-weekend { background: var(--color-rail); } .ds-lc-off { background-image: repeating-linear-gradient(-45deg, var(--color-rule) 0 1px, transparent 1px 5px); } .ds-lc-letter { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-cond); font-variant-numeric: tabular-nums; font-size: 0.75rem; font-weight: 600; color: var(--color-ink-3); } .ds-lc-fill { position: absolute; right: 0; bottom: 0; left: 0; transform-origin: bottom; animation: ds-lc-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards; } .ds-lc-logged { background: var(--color-ink); } .ds-lc-planned { background: var(--color-planned); box-shadow: inset 0 1px 0 var(--color-ink-3); } .ds-lc-over { background-color: var(--color-redline-wash); background-image: repeating-linear-gradient(-45deg, var(--color-redline) 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 1px 0 var(--color-redline); } .ds-lc-cap { position: absolute; right: -1px; left: -1px; z-index: 1; height: 0; border-top: 1.5px solid var(--color-ink); } .ds-lc-total { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: 0 0.75rem; border-left: 1px solid var(--color-rule-strong); font-family: var(--font-cond); font-variant-numeric: tabular-nums; line-height: 1.25; color: var(--color-redline-ink); } .ds-lc-total b { font-size: 0.8125rem; font-weight: 700; } .ds-lc-total small { font-size: 0.75rem; font-weight: 600; } @keyframes ds-lc-rise { from { transform: scaleY(0); } } @media (prefers-reduced-motion: reduce) { .ds-lc-fill { animation: none; } }"
+    },
+    {
+      "name": "Beam",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Load against a limit on one line: ink up to the limit, a tick at the limit, red hatch past it.",
+      "html": "<span class=\"ds-beam\"><span class=\"ds-beam-in\" style=\"width:66.7%\"></span><span class=\"ds-beam-over\" style=\"left:66.7%;width:22%\"></span><span class=\"ds-beam-cap\" style=\"left:66.7%\"></span></span>",
+      "css": ".ds-beam { position: relative; display: block; width: 12rem; height: 10px; border: 1px solid var(--color-rule-strong); background: var(--color-sheet); } .ds-beam-in { position: absolute; top: 0; bottom: 0; left: 0; background: var(--color-ink); } .ds-beam-over { position: absolute; top: 0; bottom: 0; background-color: var(--color-redline-wash); background-image: repeating-linear-gradient(-45deg, var(--color-redline) 0 1.5px, transparent 1.5px 5px); } .ds-beam-cap { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px solid var(--color-ink); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Load Chart",
+    "overview": "Loadline is drawn like a crane load chart on an engineering drawing sheet. Every person is a rated structure: their hours are bars rising from a baseline to a capacity line, and whatever goes above that line is hatched red. The page is pale drafting film with a slight green cast, ruled in 1px lines, printed in graphite. Nothing floats, nothing glows, and nothing is coloured unless the colour carries one fixed meaning.\n\nThe system is dense on purpose. It is read on office laptops in daylight, between meetings, by someone deciding who takes a piece of work. Forty people by ten days has to stay scannable, so states are printed marks (hatch, fill, outline, strike) that still read without colour, numbers sit in a condensed tabular width so columns line up, and each page states its totals once, in its header.\n\nThe arrangement of a row of stat cards above charts above a table is refused. Summary figures live inside the title block at the top of the sheet, and the load chart follows directly under it.",
+    "keyCharacteristics": [
+      "Three inks only: graphite, redline, plate yellow.",
+      "One chart object, the load chart, repeated at every scale.",
+      "A title block opens every page and holds every summary number.",
+      "States are printed marks, never colour alone.",
+      "One type family in two widths, on a fixed rem scale.",
+      "1px rules, square sheets, 2px corners on controls, flat surfaces."
+    ],
+    "rules": [
+      {
+        "name": "The Three Inks Rule",
+        "body": "Graphite for all load and text. Redline for anything past a limit. Plate yellow for the action that is the viewer's to take. No fourth hue enters the system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Limits Rule",
+        "body": "Red means past a limit, and there are exactly two limits: the load line (over capacity) and a due date (overdue, or at risk of missing it). Validation errors also use it. Red is never used for priority, missing owners, leave, or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Yellow Rule",
+        "body": "Yellow marks an action that is the viewer's to take, in two places only: the primary action in a page's title block, and the first item in a list of decisions (the rest of the list falls back to the default button). So a screen shows at most two yellow buttons, and usually one. Counts and badges are ink, never yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Number Width Rule",
+        "body": "Every number, date and id is set in the semi-condensed width with tabular figures. This includes hours, percentages, task keys, day numbers and counts.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Label Rule",
+        "body": "Labels are sentence case at 0.75rem in graphite 3. No uppercase tracked labels, no serif, no monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Title Block Rule",
+        "body": "Every page opens with the title block: what is shown, for what period, what it adds up to, and the one action. Summary numbers live there and nowhere else. No stat-card rows. Where a page such as Pulse or the Tasks list needs figures above a table, they go in the title block.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Nothing on the sheet casts a shadow. Only an overlay that sits above the page does.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Printed Marks Rule",
+        "body": "A state is a mark that reads without colour: red diagonal hatch for excess, grey hatch for leave and holidays, solid ink for logged hours, grey fill for planned hours, yellow fill for a proposed assignment, a dashed outline only for something pending, an ink outline for a state worth noticing that is neither a limit nor pending, strike-through for done.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do open every page with the title block and put every summary number in it.",
+      "Do set every number, date and id in the semi-condensed width with tabular figures.",
+      "Do draw load with the load chart components at every scale, with the capacity line at 1.5px and excess hatched red above it.",
+      "Do give every state a printed mark that reads without colour, and pair any red text with weight 600 or a mark.",
+      "Do keep sheets square with 1px rules, and controls at a 2px corner.",
+      "Do keep state transitions between 100ms and 200ms, let load bars rise once on first paint, and honour reduced motion everywhere.",
+      "Do keep yellow to a page's primary action in its title block and the first item in a list of decisions.",
+      "Do pin the name column and open on the current day or week when a chart scrolls sideways on a narrow screen."
+    ],
+    "donts": [
+      "Don't use red for priority, missing owners, leave, or decoration. Red is the load line, a due date, or a validation error.",
+      "Don't use yellow for counts, badges, highlights or decoration.",
+      "Don't add a fourth hue, a tint for a category, or a colour per team or project.",
+      "Don't build a row of stat cards above a chart or table.",
+      "Don't use a dashed outline for anything except something pending.",
+      "Don't add shadows to anything on the sheet, or gradient fills to any surface.",
+      "Don't use a serif, a monospace, or uppercase tracked labels.",
+      "Don't round anything past 3px."
+    ]
+  }
+}

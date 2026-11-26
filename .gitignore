@@ -32,6 +32,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local database
+/prisma/*.db
+/prisma/*.db-journal
+
+# impeccable working files
+/.impeccable/mocks/
+/.impeccable/review/
+/.impeccable/direction-payload.json
 
 # vercel
 .vercel
