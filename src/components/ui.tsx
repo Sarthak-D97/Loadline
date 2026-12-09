@@ -50,7 +50,7 @@ export function TitleBlock({
         {sub && <p className="text-sm text-ink-2">{sub}</p>}
       </div>
       {stats.map((s) => (
-        <div key={s.label} className="tb-cell flex-[1_1_auto]" title={s.hint}>
+        <div key={s.label} className="tb-cell flex-[1_1_auto]" data-tip={s.hint}>
           <span className="tb-label">{s.label}</span>
           <span className={`tb-value ${s.tone === "over" ? "text-redline-ink" : ""}`}>{s.value}</span>
         </div>
@@ -103,7 +103,7 @@ export function StatusMark({ status, label = true }: { status: string; label?: b
 export function RiskTag({ risk, reason }: { risk: string; reason?: string }) {
   if (risk === "OK") return null;
   return (
-    <span className={`tag ${risk === "WATCH" ? "tag-ink" : "tag-over"}`} title={reason}>
+    <span className={`tag ${risk === "WATCH" ? "tag-ink" : "tag-over"}`} data-tip={reason}>
       {RISK_LABEL[risk]}
     </span>
   );
@@ -113,7 +113,7 @@ export function RiskTag({ risk, reason }: { risk: string; reason?: string }) {
 export function Priority({ priority }: { priority: string }) {
   const n = { LOW: 1, MEDIUM: 2, HIGH: 3, URGENT: 4 }[priority] ?? 2;
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap" title={`${PRIORITY_LABEL[priority]} priority`}>
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap" data-tip={`${PRIORITY_LABEL[priority]} priority`}>
       <svg width="14" height="11" viewBox="0 0 14 11" aria-hidden className="text-ink">
         {[0, 1, 2, 3].map((i) => (
           <rect key={i} x={i * 3.5} y={8 - i * 2.5} width="2.25" height={3 + i * 2.5} fill="currentColor" opacity={i < n ? 1 : 0.18} />

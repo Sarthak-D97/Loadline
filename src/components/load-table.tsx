@@ -45,8 +45,11 @@ export function LoadTable({
   weeks?: boolean;
   nameLabel?: string;
 }) {
-  const columns = weeks ? `repeat(${days.length}, minmax(3.25rem, 1fr))` : undefined;
-  const grid = "grid grid-cols-[9.5rem_minmax(0,1fr)_6.5rem] lg:grid-cols-[minmax(9rem,13.5rem)_minmax(0,1fr)_7rem]";
+  const columns = weeks ? `repeat(${days.length}, minmax(2.75rem, 1fr))` : undefined;
+  // Week columns have a floor, so the table must be at least that wide or they spill into the totals.
+  const minWidth = weeks ? `max(40rem, ${16 + days.length * 2.75}rem)` : undefined;
+  // --mid gives the week columns a real floor; without it the name column grows into their space.
+  const grid = "grid grid-cols-[9.5rem_var(--mid)_6.5rem] lg:grid-cols-[minmax(9rem,13.5rem)_var(--mid)_7rem]";
   // The name column stays put while the days scroll sideways on a narrow screen.
   const pin = "max-lg:sticky max-lg:left-0 max-lg:z-[2] max-lg:border-r max-lg:border-rule-strong max-lg:bg-sheet";
   const unit = weeks ? "week" : "day";
@@ -54,7 +57,7 @@ export function LoadTable({
   return (
     <div className="max-lg:overflow-x-auto" data-scroller>
       <ScrollNow />
-      <div className="min-w-[40rem]">
+      <div className="min-w-[40rem]" style={{ minWidth, ["--mid" as string]: weeks ? `minmax(${days.length * 2.75}rem, 1fr)` : "minmax(0, 1fr)" }}>
         <div className={`${grid} border-b border-ink bg-sheet lg:sticky lg:top-0 lg:z-10`}>
           <div data-pinned className={`flex items-end px-3.5 pb-1.5 text-xs font-semibold text-ink-3 max-lg:px-2.5 ${pin}`}>{nameLabel}</div>
           {weeks ? (
@@ -63,8 +66,9 @@ export function LoadTable({
                 const now = d <= today && (i === days.length - 1 || today < days[i + 1]);
                 return (
                   <div key={d} data-now={now ? "true" : undefined} className="flex h-11 flex-col items-center justify-end border-l border-rule pt-1 pb-1.5">
-                    <span className="text-xs leading-4 text-ink-3">Week of</span>
-                    <span className={`num px-1 text-sm leading-4 font-semibold ${now ? "bg-ink text-sheet" : ""}`}>{fmtShort(d)}</span>
+                    {/* Month over day, like the daily header, so narrow columns never wrap unevenly. */}
+                    <span className="text-xs leading-4 text-ink-3">{fmtShort(d).split(" ")[1]}</span>
+                    <span className={`num px-1 text-sm leading-4 font-semibold ${now ? "bg-ink text-sheet" : ""}`}>{fmtShort(d).split(" ")[0]}</span>
                   </div>
                 );
               })}
@@ -88,7 +92,7 @@ export function LoadTable({
                     {r.name}
                   </Link>
                   <span className="block truncate text-xs text-ink-3">
-                    <span className={`num font-bold lg:hidden ${isOver ? "text-redline-ink" : "text-ink"}`}>{r.pct > 400 ? "400+" : r.pct}% · </span>
+                    <span className={`num font-bold lg:hidden ${isOver ? "text-redline-ink" : "text-ink"}`}>{r.pct > 400 ? "400+" : r.pct}%{r.badge || r.sub ? " · " : ""}</span>
                     {r.badge && <span className="num text-ink-2">{r.badge}{r.sub ? " · " : ""}</span>}
                     {r.sub}
                   </span>
@@ -102,7 +106,7 @@ export function LoadTable({
                     <span className="font-semibold text-redline-ink">{fmtHours(r.over)}h over</span>
                   ) : spikes > 0 ? (
                     // Under the line for the period as a whole, but not on every day: say so, in ink.
-                    <span className="font-semibold text-ink" title={`${fmtHours(r.free)}h free across the period`}>{spikes} {unit}{spikes === 1 ? "" : "s"} over</span>
+                    <span className="font-semibold text-ink" data-tip={`${fmtHours(r.free)}h free across the period`}>{spikes} {unit}{spikes === 1 ? "" : "s"} over</span>
                   ) : (
                     `${fmtHours(r.free)}h free`
                   )}

@@ -8,12 +8,12 @@ import type { FormState } from "@/lib/actions/shared";
 export function FormNote({ state }: { state: FormState }) {
   if (!state?.error && !state?.ok) return null;
   return state.error ? (
-    <p role="alert" className="flex items-start gap-1.5 text-sm font-medium text-redline-ink">
+    <p role="alert" className="form-note flex items-start gap-1.5 text-sm font-medium text-redline-ink">
       <TriangleAlert size={15} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden />
       {state.error}
     </p>
   ) : (
-    <p role="status" className="flex items-start gap-1.5 text-sm font-medium text-ink">
+    <p role="status" className="form-note flex items-start gap-1.5 text-sm font-medium text-ink">
       <Check size={15} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden />
       {state.ok}
     </p>

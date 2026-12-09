@@ -24,7 +24,7 @@ export interface NavGroup {
   items: { href: string; label: string; icon: string; badge?: number }[];
 }
 
-export function Nav({ groups, me, unread }: { groups: NavGroup[]; me: { name: string; role: string; title: string }; unread: number }) {
+export function Nav({ groups, me, unread, home }: { groups: NavGroup[]; me: { name: string; role: string; title: string }; unread: number; home: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   // Keep the current page's entry in view if the rail ever has to scroll.
@@ -52,7 +52,7 @@ export function Nav({ groups, me, unread }: { groups: NavGroup[]; me: { name: st
   return (
     <>
       <div className="no-print sticky top-0 z-30 flex h-12 items-center justify-between border-b border-rule-strong bg-rail px-4 lg:hidden">
-        <Link href="/" aria-label="Loadline home" className="no-underline">
+        <Link href={home} aria-label="Loadline home" className="no-underline">
           <Logo />
         </Link>
         <button type="button" className="btn btn-quiet" aria-expanded={open} aria-controls="nav-rail" onClick={() => setOpen((o) => !o)}>
@@ -63,17 +63,18 @@ export function Nav({ groups, me, unread }: { groups: NavGroup[]; me: { name: st
 
       <aside
         id="nav-rail"
+        style={{ viewTransitionName: "rail" }}
         // Any link inside the rail closes the mobile menu.
         onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
         className={`no-print z-20 flex-col border-r border-rule-strong bg-rail max-lg:fixed max-lg:inset-x-0 max-lg:top-12 max-lg:bottom-0 lg:sticky lg:top-0 lg:flex lg:h-dvh ${open ? "flex" : "hidden"}`}
       >
         <div className="hidden h-14 shrink-0 items-center border-b border-rule-strong px-4 lg:flex">
-          <Link href="/" aria-label="Loadline home" className="no-underline">
+          <Link href={home} aria-label="Loadline home" className="no-underline">
             <Logo />
           </Link>
         </div>
         {/* Search and the inbox stay put; only the groups below them scroll. */}
-        <div className="shrink-0 space-y-1 border-b border-rule px-2 py-2">
+        <div className="flex shrink-0 flex-col gap-1 border-b border-rule px-2 py-2">
           <CommandPalette destinations={[{ label: "Inbox", group: "Go to", href: "/inbox" }, ...groups.flatMap((g) => g.items.map((i) => ({ label: i.label, group: g.label, href: i.href })))]} />
           {item("/inbox", "Inbox", "inbox", unread)}
         </div>

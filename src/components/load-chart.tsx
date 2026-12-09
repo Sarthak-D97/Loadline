@@ -46,7 +46,7 @@ export function LoadCell({ d, today, index = 0, max = MAX, label }: { d: ChartDa
       data-weekend={off && !d.holiday && !d.leave ? "true" : undefined}
       data-today={d.day === today ? "true" : undefined}
       data-monday={weekdayIdx(d.day) === 0 ? "true" : undefined}
-      title={label ?? describe(d, today)}
+      data-tip={label ?? describe(d, today)}
       style={weekdayIdx(d.day) === 0 ? { borderLeftColor: "var(--color-rule-strong)" } : undefined}
     >
       {off && (d.holiday || d.leave) && (

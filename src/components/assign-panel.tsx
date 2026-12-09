@@ -152,7 +152,7 @@ export function AssignPanel({
                   <span className="num block text-xl leading-6 font-bold">{c.score}</span>
                   <span className="mt-1 flex justify-end gap-0.5" aria-hidden>
                     {PARTS.map(([k, label, w]) => (
-                      <span key={k} title={`${label}: ${Math.round(c.parts[k] * w)} of ${w}`} className="relative h-4 w-2 border border-rule-strong bg-sheet">
+                      <span key={k} data-tip={`${label}: ${Math.round(c.parts[k] * w)} of ${w}`} className="relative h-4 w-2 border border-rule-strong bg-sheet">
                         <span className="absolute inset-x-0 bottom-0 bg-ink" style={{ height: `${c.parts[k] * 100}%` }} />
                       </span>
                     ))}

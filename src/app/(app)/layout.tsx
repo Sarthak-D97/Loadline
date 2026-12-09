@@ -1,7 +1,8 @@
 import { ensureAlertsFresh } from "@/lib/alerts";
-import { requireMe } from "@/lib/auth";
+import { homeFor, requireMe } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Nav, type NavGroup } from "@/components/nav";
+import { PageTransition } from "@/components/page-transition";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const me = await requireMe();
@@ -78,8 +79,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]">
-      <Nav groups={groups} me={{ name: me.name, role: me.role, title: me.title }} unread={unread} />
-      <main className="min-w-0 px-4 py-4 lg:px-6 lg:py-5">{children}</main>
+      <Nav groups={groups} me={{ name: me.name, role: me.role, title: me.title }} unread={unread} home={homeFor(me.role)} />
+      <main className="min-w-0 px-4 py-4 lg:px-6 lg:py-5">
+        <PageTransition>{children}</PageTransition>
+      </main>
     </div>
   );
 }
