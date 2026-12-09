@@ -1,0 +1,68 @@
+{
+  "title": "Choose the landing page structure",
+  "question": "Three structures for the Loadline landing page, all in the Load Chart world you already chose. Lock one, steer it, or re-roll.",
+  "options": [
+    {
+      "id": "before-after",
+      "label": "From spreadsheet to load line",
+      "kicker": "THE ROLL",
+      "thesis": "The hero starts as the spreadsheet teams use today and, as you scroll, the cells fold into the load chart: the problem becomes the product in one continuous move.",
+      "palette": ["#f3f4ef", "#18211d", "#d63a1f", "#f2c200"],
+      "materials": ["ruled spreadsheet grid", "load bars and hatch"],
+      "viewport": "Headline and two buttons on the left; on the right a familiar assignment spreadsheet that already shows red cells where people are double-booked.",
+      "risk": "Scroll-linked morph needs a calm fallback on phones and with reduced motion.",
+      "case": "Every visitor recognises the spreadsheet, so the value lands before they read a feature list. After the morph: the six roles, the assignment preview, alerts, rebalance, reports, then the call to try the demo.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "nav", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "headline + try the demo", "x": 0, "y": 1, "w": 5, "h": 3},
+        {"label": "spreadsheet that becomes the load chart", "x": 5, "y": 1, "w": 7, "h": 4, "accent": true},
+        {"label": "how capacity is worked out", "x": 0, "y": 5, "w": 12, "h": 1},
+        {"label": "smart assignment, live", "x": 0, "y": 6, "w": 7, "h": 2},
+        {"label": "six roles", "x": 7, "y": 6, "w": 5, "h": 2},
+        {"label": "differentiators", "x": 0, "y": 8, "w": 12, "h": 1},
+        {"label": "try the demo", "x": 0, "y": 9, "w": 12, "h": 1}
+      ]}
+    },
+    {
+      "id": "decisions",
+      "label": "Four questions a manager asks",
+      "thesis": "The page is organised as the decisions Loadline answers: Who should take this? Can she take leave? Is my team over? Do we need to hire? Each answer is a working piece of the product.",
+      "palette": ["#f3f4ef", "#18211d", "#d63a1f", "#f2c200"],
+      "materials": ["decision column", "title blocks", "live mini charts"],
+      "viewport": "A large question, 'Who should take this?', with an interactive candidate list beside it: hover a person and their load line redraws with the task added.",
+      "risk": "Less of a single wow moment; strength is clarity for the person who signs off.",
+      "case": "Speaks directly to the buyer, the lead or manager. Every section proves one feature with the real interaction rather than describing it.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "nav", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "Who should take this?", "x": 0, "y": 1, "w": 5, "h": 3},
+        {"label": "live candidate ranking", "x": 5, "y": 1, "w": 7, "h": 3, "accent": true},
+        {"label": "Can she take leave?", "x": 0, "y": 4, "w": 12, "h": 1},
+        {"label": "Is my team over?", "x": 0, "y": 5, "w": 12, "h": 1},
+        {"label": "Do we need to hire?", "x": 0, "y": 6, "w": 12, "h": 1},
+        {"label": "every role, one data set", "x": 0, "y": 7, "w": 12, "h": 2},
+        {"label": "try the demo", "x": 0, "y": 9, "w": 12, "h": 1}
+      ]}
+    },
+    {
+      "id": "waterline",
+      "label": "The waterline",
+      "thesis": "A large load line mark anchors the page and a waterline rises as you scroll, the way a ship settles as it is loaded; each section is cargo that the product keeps below the line.",
+      "palette": ["#f3f4ef", "#18211d", "#d63a1f", "#f2c200"],
+      "materials": ["Plimsoll mark", "rising waterline", "hull rules"],
+      "viewport": "Oversized load line mark with the headline set on its horizontal bar; below it, a thin waterline that starts to rise on scroll.",
+      "risk": "Most poetic and most memorable, but the metaphor must stay legible; the product screens arrive later.",
+      "case": "Owns the name. Strongest brand moment, at the cost of showing the product a little later in the page.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "nav", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "load line mark + headline", "x": 2, "y": 1, "w": 8, "h": 3, "accent": true},
+        {"label": "rising waterline", "x": 0, "y": 4, "w": 12, "h": 1},
+        {"label": "product load chart", "x": 0, "y": 5, "w": 12, "h": 2},
+        {"label": "features below the line", "x": 0, "y": 7, "w": 12, "h": 2},
+        {"label": "try the demo", "x": 0, "y": 9, "w": 12, "h": 1}
+      ]}
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": {"value": "code", "toggle": false}
+}

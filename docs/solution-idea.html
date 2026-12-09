@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Loadline: Solution Idea</title>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700;800&family=Sofia+Sans+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10pt/1.5 "Sofia Sans",system-ui,sans-serif;color:#18211d;background:#fff}
+.page{width:210mm;height:296.8mm;padding:16mm 16mm 14mm;position:relative;overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
+.foot{position:absolute;left:16mm;right:16mm;bottom:7mm;display:flex;justify-content:space-between;border-top:1px solid #cdd1c7;padding-top:2mm;font-size:8pt;color:#5f6963}
+h1{font-size:40pt;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+h2{font-size:18pt;line-height:1.2;letter-spacing:-.01em;border-bottom:1.5px solid #18211d;padding-bottom:2mm;margin-bottom:4mm}
+h3{font-size:11.5pt;margin:5mm 0 2mm}
+p{margin-bottom:2.5mm;max-width:165mm}
+ul,ol{padding-left:5mm;margin-bottom:2.5mm}
+li{margin-bottom:1mm}
+table{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.4}
+th{text-align:left;font-size:8pt;color:#5f6963;border-bottom:1px solid #18211d;padding:1.2mm 2mm}
+td{border-bottom:1px solid #cdd1c7;padding:1.6mm 2mm;vertical-align:top}
+td:first-child{font-weight:700;width:34mm}
+.lead{font-size:13pt;line-height:1.45;color:#47524c}
+.block{border:1px solid #18211d;display:flex}
+.block>div{flex:1;padding:2.5mm 3.5mm;border-right:1px solid #cdd1c7}
+.block>div:last-child{border:0}
+.block span{display:block;font-size:8pt;color:#5f6963}
+.block b{font:700 11pt "Sofia Sans Semi Condensed",sans-serif}
+.shot{border:1px solid #8f968c;overflow:hidden;position:relative;width:100%}
+.shot img{position:absolute;display:block;max-width:none}
+.cap{font-size:8pt;color:#5f6963;margin-top:1.5mm}
+.formula{border:1px solid #18211d;background:#f3f4ef;padding:3.5mm 4mm;font:700 11.5pt "Sofia Sans Semi Condensed",sans-serif;margin:2mm 0 3mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.flow{display:flex;gap:2mm;align-items:stretch;margin-bottom:3mm}
+.flow div{flex:1;border:1px solid #8f968c;background:#fbfbf8;padding:2mm 2.5mm;font-size:8.5pt;line-height:1.35}
+.flow div b{display:block;font-size:9pt;margin-bottom:.5mm}
+.flow i{align-self:center;font-style:normal;color:#5f6963}
+.arch{display:grid;gap:1.5mm;font-size:9pt}
+.arch div{border:1px solid #18211d;padding:2mm 3.5mm;background:#fbfbf8}
+.arch b{display:inline-block;width:38mm}
+.arch small{display:block;text-align:center;color:#5f6963;font-size:9pt}
+</style></head><body>
+
+<section class="page">
+  <svg width="44" height="44" viewBox="0 0 20 20" fill="none" stroke="#18211d" stroke-width="1.75"><circle cx="10" cy="10" r="6.25"/><path d="M1 10h18"/></svg>
+  <h1 style="margin:2mm 0 4mm">Loadline</h1>
+  <p class="lead" style="max-width:150mm">See every person's real capacity against everything committed to them, <b style="color:#18211d">before</b> the work is assigned.</p>
+  <div class="block" style="margin:8mm 0">
+    <div><span>Document</span><b>Solution idea</b></div>
+    <div style="flex:2.2"><span>Problem statement</span><b>Centralized Team Workload &amp; Task Management System</b></div>
+    <div style="flex:1.5"><span>Programme</span><b>NIRMAN Staff Hackathon</b></div>
+  </div>
+  <div class="shot" style="aspect-ratio:1216/954"><img src="../.impeccable/review/desktop.png" style="width:118.42%;left:-18.42%;top:0"></div>
+  <p class="cap">The working product: a team lead's load view. Bars are hours against each person's capacity line; hatched red is over it. All names and figures are synthetic demo data.</p>
+  <h3>Theme and scope</h3>
+  <p style="margin-bottom:1mm">Live demo: <a href="https://loadline-blond.vercel.app/login" style="color:#18211d">https://loadline-blond.vercel.app/login</a></p>
+  <p>Workforce Management, Resource Planning and Productivity. For Operations and Project Management teams, organization-wide.</p>
+  <div class="foot"><span>Loadline · Solution idea</span><span>1</span></div>
+</section>
+
+<section class="page">
+  <h2>1. The problem</h2>
+  <p>Work is handed out through spreadsheets, chat, email and separate task tools, usually to whoever the manager believes is free. No single place shows how much of a person's day is already committed.</p>
+  <ul>
+    <li><b>Uneven load.</b> Some people are overloaded while others wait for work.</li>
+    <li><b>Late discovery.</b> Overload and slipping deadlines surface after the damage: missed deliveries, burnout, rework.</li>
+    <li><b>Subjective assignment.</b> Skills, leave, holidays and past workload are not considered systematically.</li>
+    <li><b>Complex organizations.</b> Centres, departments, nested teams, and people who belong to more than one team.</li>
+    <li><b>Weak data.</b> Time is logged inconsistently, reports are compiled by hand, and staffing decisions cannot be backed by numbers.</li>
+  </ul>
+  <h2 style="margin-top:7mm">2. The idea: every person has a load line</h2>
+  <p>A ship's load line marks how much it can safely carry. Loadline draws the same line for every person, for every day, and stacks all committed hours against it. One picture, used by employees, leads, planners and leadership.</p>
+  <div class="formula">Capacity = working hours for the day − holidays at their centre − approved leave, × share of time given to each team<br>Utilization = logged hours (past) or planned hours (today onwards) ÷ capacity</div>
+  <p>Planned load spreads each open task's remaining effort evenly over the assignee's working days until its due date. A task is flagged at risk when what a person owes by that date does not fit in the capacity they have left, so the warning arrives while there is still time to act.</p>
+  <h3>Design principles</h3>
+  <ul>
+    <li>Capacity is the truth; task counts are not.</li>
+    <li>Warn before, not after.</li>
+    <li>The system recommends and explains; the manager decides, and the decision is kept.</li>
+    <li>One set of data, a view per role.</li>
+    <li>Logging time must take seconds, or the data will be wrong.</li>
+  </ul>
+  <div class="foot"><span>Loadline · Solution idea</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <h2>3. How the solution meets each requirement</h2>
+  <table>
+    <tr><th>Requirement</th><th>What Loadline does</th></tr>
+    <tr><td>Workload tracking</td><td>Assigned, active, completed and overdue counts per person and team, with a complete history of every task change.</td></tr>
+    <tr><td>Capacity calculation</td><td>Weekly working hours per person, centre-wise holidays, approved leave including half days, daily utilization.</td></tr>
+    <tr><td>Role-based access</td><td>Admin, Leadership, Resource planner, Manager, Team lead and Employee. Every read and write is checked on the server.</td></tr>
+    <tr><td>Organizational hierarchy</td><td>One tree of any depth (organization, centre, department, team, sub-team), multi-team membership with time shares, roll-ups at every level.</td></tr>
+    <tr><td>Smart assignment</td><td>Ranked candidates by capacity, skills, track record and fairness. The manager accepts, or overrides with a recorded reason.</td></tr>
+    <tr><td>Overload and deadline alerts</td><td>Overload, under-use, sustained overload, overdue and at-risk tasks, at-risk projects and missing timesheets, sent to the in-app inbox of the right managers.</td></tr>
+    <tr><td>Timesheet logging</td><td>Weekly grid, fill from plan, submit, approve or return with a note. Logged hours feed utilization.</td></tr>
+    <tr><td>Reporting and dashboards</td><td>Workload, utilization, task history, timesheets and at-risk work, filtered by unit, person and period, exportable as CSV.</td></tr>
+  </table>
+  <h2 style="margin-top:8mm">4. Smart assignment, explained</h2>
+  <p><b>Score out of 100</b> = 45 capacity fit + 35 skill match + 10 on-time delivery + 10 fairness. Each part is shown, and the candidate's load line is redrawn with the new task <b>before</b> anyone commits.</p>
+  <div class="shot" style="aspect-ratio:800/553;width:150mm"><img src="../.impeccable/review/lead-tasks-PLT-295-desktop.png" style="width:180%;left:-31%;top:-47.4%"></div>
+  <p class="cap">Ranked candidates for an urgent task: reasons, skill levels, and the effect on each load line (synthetic data).</p>
+  <div class="foot"><span>Loadline · Solution idea</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <h2>5. Portals for every role</h2>
+  <table>
+    <tr><th>Portal</th><th>Main screens and actions</th></tr>
+    <tr><td>My work (everyone)</td><td>Today with my load line, my tasks, timesheet, leave, inbox, and a one-click load flag.</td></tr>
+    <tr><td>Team lead, Manager</td><td>Team load chart with a decisions column, assignment, approvals, rebalance, projects, person profiles, cross-team requests.</td></tr>
+    <tr><td>Resource planner</td><td>Eight-week capacity, bench of available people, lending across teams, skills supply against demand.</td></tr>
+    <tr><td>Leadership</td><td>Organization pulse, at-risk projects, sustained overload, override record, staffing cases, reports.</td></tr>
+    <tr><td>Admin</td><td>Organization tree, people and CSV import, holiday calendars, skills, alert thresholds, audit log.</td></tr>
+  </table>
+  <h2 style="margin-top:7mm">6. Key user flows</h2>
+  <h3 style="margin-top:0">Assign work</h3>
+  <div class="flow"><div><b>Describe</b>Estimate, due date, skills</div><i>›</i><div><b>Compare</b>Ranked, explained candidates</div><i>›</i><div><b>Preview</b>Load line with the task added</div><i>›</i><div><b>Decide</b>Accept, or override with reason</div></div>
+  <h3>Timesheet</h3>
+  <div class="flow"><div><b>Fill</b>From plan, then correct</div><i>›</i><div><b>Submit</b>Week locks</div><i>›</i><div><b>Review</b>Lead sees hours against capacity</div><i>›</i><div><b>Close</b>Approve or return with note</div></div>
+  <h3>Overload</h3>
+  <div class="flow"><div><b>Signal</b>Alert, or employee's load flag</div><i>›</i><div><b>Propose</b>Moves to people with room and skill</div><i>›</i><div><b>Select</b>Lead ticks moves to apply</div><i>›</i><div><b>Record</b>History updated, both notified</div></div>
+  <h2 style="margin-top:7mm">7. What makes it different</h2>
+  <ul>
+    <li><b>Explained recommendations</b> with an <b>override record</b> leadership can review.</li>
+    <li><b>Load flag:</b> an employee can say "I am over the line", with the chart as evidence.</li>
+    <li><b>Leave-aware handover:</b> the approver sees which tasks will slip and who can cover.</li>
+    <li><b>One-action rebalance</b> of not-yet-started work, reviewed before it is applied.</li>
+    <li><b>Evenness score:</b> how fairly load is spread, not only the average.</li>
+    <li><b>Staffing cases:</b> "over capacity in N of the last 6 weeks", with the numbers, ready to export.</li>
+    <li><b>Real matrix support:</b> a person's capacity is split across their teams.</li>
+  </ul>
+  <div class="foot"><span>Loadline · Solution idea</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <h2>8. Where existing tools stop</h2>
+  <table>
+    <tr><th>Category (examples)</th><th>Strength</th><th>Gap for this problem</th></tr>
+    <tr><td>Visual schedulers (Float, Resource Guru)</td><td>Fast people timelines with time off</td><td>Assignment is largely manual; limited organization depth</td></tr>
+    <tr><td>Forecasting and services suites (Runn, Kantata)</td><td>Forecasts, resource requests</td><td>Oriented to billable client work; heavier to adopt</td></tr>
+    <tr><td>Work management (Asana, monday, ClickUp, Wrike)</td><td>Tasks and workload views</td><td>Capacity depth varies by product and plan; setup can be complex</td></tr>
+    <tr><td>HR systems (Keka, Darwinbox)</td><td>Leave and attendance</td><td>Not built around task workload</td></tr>
+  </table>
+  <p class="cap">Indicative, from vendor material and comparison reviews. Product features change; verify before quoting.</p>
+  <h2 style="margin-top:6mm">9. Architecture and technology</h2>
+  <div class="arch">
+    <div><b>Web application</b>Next.js 16, React 19, TypeScript, Tailwind CSS; works on desktop and phone</div><small>↓</small>
+    <div><b>Server layer</b>Server actions and pages; signed session cookies; role scope on every request</div><small>↓</small>
+    <div><b>Capacity engine</b>Pure functions: capacity, load spreading, risk, scoring, fairness, rebalance; unit tested</div><small>↓</small>
+    <div><b>Data</b>Prisma ORM on Neon Postgres: organization, people, tasks, history, leave, time, alerts, audit</div>
+  </div>
+  <p style="margin-top:3mm">Target scale from the problem statement: 500 to 1,000 users, 100 to 200 concurrent. Load testing at that scale is still to be done.</p>
+  <h3>Security and trust</h3>
+  <ul>
+    <li>Passwords stored salted and hashed; sign-in attempts limited.</li>
+    <li>People see only what their role and place in the organization allow; exports follow the same scope.</li>
+    <li>Configuration changes are written to an audit log; every task keeps its history.</li>
+  </ul>
+  <div class="foot"><span>Loadline · Solution idea</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <h2>10. Expected impact and how to measure it</h2>
+  <p>These are goals for a pilot, not results. Record a baseline in week one and compare after eight weeks.</p>
+  <table>
+    <tr><th>Goal</th><th>Measure</th></tr>
+    <tr><td>Less overload</td><td>People above 100% of capacity per week; streaks of three weeks or more</td></tr>
+    <tr><td>Fewer missed dates</td><td>Share of tasks completed on or before the due date</td></tr>
+    <tr><td>Fairer distribution</td><td>Evenness score per team</td></tr>
+    <tr><td>Reliable data</td><td>Timesheets submitted and approved within the following week</td></tr>
+    <tr><td>Less manual reporting</td><td>Hours spent compiling workload reports</td></tr>
+  </table>
+  <h2 style="margin-top:7mm">11. Rollout plan</h2>
+  <div class="flow">
+    <div><b>1. Set up</b>Organization tree, people by CSV, holidays, skills</div><i>›</i>
+    <div><b>2. Pilot</b>Two or three teams, eight weeks, weekly feedback</div><i>›</i>
+    <div><b>3. Extend</b>Single sign-on, email or chat alerts, load testing</div><i>›</i>
+    <div><b>4. Organization</b>All centres; calendar sync, scenario planning</div>
+  </div>
+  <h2 style="margin-top:7mm">12. Risks and mitigations</h2>
+  <table>
+    <tr><th>Risk</th><th>Mitigation</th></tr>
+    <tr><td>People do not log time</td><td>Fill from plan, one-row quick log, reminders, approval visible to leads</td></tr>
+    <tr><td>Poor estimates</td><td>Logged effort is shown against estimates; estimate suggestions are on the roadmap</td></tr>
+    <tr><td>Feels like surveillance</td><td>Employees see their own load line and can raise a flag; focus on balance, not ranking</td></tr>
+    <tr><td>Distrust of recommendations</td><td>Every score is explained and can be overridden</td></tr>
+  </table>
+  <h2 style="margin-top:7mm">13. Current status</h2>
+  <p>A working application exists with the six role views and a synthetic demo organization of 128 people. The capacity engine's 8 unit tests pass. A live demo runs at <a href="https://loadline-blond.vercel.app/login" style="color:#18211d">https://loadline-blond.vercel.app/login</a>; its main screens loaded in every role on 4 December 2026. The full write-flow checks were run on the earlier local database build and should be repeated on Neon Postgres.</p>
+  <p><b>Not yet built:</b> company single sign-on, email and chat alerts, calendar sync, what-if scenarios, task dependencies, recurring tasks, leave balances.</p>
+  <div class="foot"><span>Loadline · Solution idea</span><span>6</span></div>
+</section>
+<section class="page"><h2>14. Live demo screens</h2><p><a href="https://loadline-blond.vercel.app/login" style="color:#18211d">https://loadline-blond.vercel.app/login</a></p><p class="cap" style="margin-bottom:4mm">Captured from the live site on 4 December 2026. Synthetic demo data seeded earlier, so many tasks show as overdue.</p><h3 style="margin:0 0 2mm">Sign-in</h3><img src="live/login.jpg" style="width:160mm;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">One-click entry for each demo role.</p><h3 style="margin:0 0 2mm">Employee: Today</h3><img src="live/today.jpg" style="width:160mm;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Own load line, tasks, time logging and alerts.</p><div class="foot"><span>Loadline · Solution idea</span><span>7</span></div></section>
+<section class="page"><h3 style="margin:0 0 2mm">Employee: Timesheet</h3><img src="live/timesheet.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Weekly grid with fill from plan and submit.</p><h3 style="margin:0 0 2mm">Team lead: Load</h3><img src="live/team.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Team load chart with the decisions waiting beside it.</p><div class="foot"><span>Loadline · Solution idea</span><span>8</span></div></section>
+<section class="page"><h3 style="margin:0 0 2mm">Manager: Department load</h3><img src="live/manager.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Roll-up across the teams a manager runs.</p><h3 style="margin:0 0 2mm">Team lead: Approvals</h3><img src="live/approvals.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Leave reviewed with its effect on the load line.</p><div class="foot"><span>Loadline · Solution idea</span><span>9</span></div></section>
+<section class="page"><h3 style="margin:0 0 2mm">Team lead: Rebalance</h3><img src="live/rebalance.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Proposed moves, applied only after review.</p><h3 style="margin:0 0 2mm">Resource planner: Capacity</h3><img src="live/capacity.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Eight weeks of load by centre and person.</p><div class="foot"><span>Loadline · Solution idea</span><span>10</span></div></section>
+<section class="page"><h3 style="margin:0 0 2mm">Resource planner: Requests</h3><img src="live/requests.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Lending people across teams.</p><h3 style="margin:0 0 2mm">Leadership: Pulse</h3><img src="live/pulse.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Utilization by centre and department.</p><div class="foot"><span>Loadline · Solution idea</span><span>11</span></div></section>
+<section class="page"><h3 style="margin:0 0 2mm">Leadership: Staffing cases</h3><img src="live/staffing.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Evidence for a hire or a move of people.</p><h3 style="margin:0 0 2mm">Leadership: Reports</h3><img src="live/reports.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Filterable reports with CSV export.</p><div class="foot"><span>Loadline · Solution idea</span><span>12</span></div></section>
+<section class="page"><h3 style="margin:0 0 2mm">Admin: People</h3><img src="live/people.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">Directory, team shares and CSV import.</p><h3 style="margin:0 0 2mm">Admin: Organization</h3><img src="live/org.jpg" style="width:100%;border:1px solid #8f968c;display:block"><p class="cap" style="margin-bottom:6mm">The unit tree of centres, departments and teams.</p><div class="foot"><span>Loadline · Solution idea</span><span>13</span></div></section>
+<section class="page"><h2>On a phone</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5mm"><figure><img src="live/m-today.jpg" style="width:100%;border:1px solid #8f968c;display:block"><figcaption class="cap">Employee: Today</figcaption></figure><figure><img src="live/m-team.jpg" style="width:100%;border:1px solid #8f968c;display:block"><figcaption class="cap">Team lead: Load</figcaption></figure><figure><img src="live/m-leave.jpg" style="width:100%;border:1px solid #8f968c;display:block"><figcaption class="cap">Employee: Leave</figcaption></figure></div><div class="foot"><span>Loadline · Solution idea</span><span>14</span></div></section>
+</body></html>

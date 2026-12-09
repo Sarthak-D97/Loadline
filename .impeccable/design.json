@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-20T15:04:47+00:00",
+  "generatedAt": "2026-12-09T00:00:00+00:00",
   "title": "Design System: Loadline",
   "extensions": {
     "colorMeta": {
@@ -277,25 +277,48 @@
       "num": {
         "displayName": "Number",
         "purpose": "Every number, date and id at any size."
+      },
+      "display-landing": {
+        "displayName": "Landing display",
+        "purpose": "The landing hero statement only, held to 13ch. Weight 800, landing page only."
+      },
+      "headline-landing": {
+        "displayName": "Landing headline",
+        "purpose": "Landing section titles, about 22ch. Weight 800, landing page only."
       }
     },
     "shadows": [
       {
         "name": "shadow-overlay",
         "value": "0 1px 2px rgb(24 33 29 / 0.08), 0 12px 28px -10px rgb(24 33 29 / 0.3)",
-        "purpose": "Dialogs and the command palette only. Nothing on the sheet casts a shadow."
+        "purpose": "Dialogs, the command palette and the tooltip only. Nothing on the sheet casts a shadow; product images are framed with a 1px rule instead."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Load bars rising and the assignment preview."
+        "purpose": "The one arrival curve: load bars, previews, overlays, pages, reveals."
       },
       {
-        "name": "state",
-        "value": "100ms to 200ms",
-        "purpose": "Hover, focus, press and disclosure transitions (button colour 150ms, press 100ms, nav hover 120ms)."
+        "name": "dur-fast",
+        "value": "140ms",
+        "purpose": "Feedback: hover, press and colour on buttons, tags and table rows; tooltip entry."
+      },
+      {
+        "name": "dur-state",
+        "value": "220ms",
+        "purpose": "Dialog and backdrop entry, form notes, disclosure, the phone menu."
+      },
+      {
+        "name": "dur-page",
+        "value": "360ms",
+        "purpose": "The new page fading up 8px after a 60ms wait; the old page fades out over 120ms ease-in."
+      },
+      {
+        "name": "skeleton-out",
+        "value": "180ms ease-out",
+        "purpose": "The loading skeleton fades off the real page when data lands."
       },
       {
         "name": "lc-rise",
@@ -308,15 +331,29 @@
         "purpose": "The proposed assignment redraws on a candidate's load line."
       },
       {
+        "name": "rise",
+        "value": "700ms ease-out-expo, 14px, delay index x 90ms + 60ms",
+        "purpose": "Authored arrival on the landing and sign-in pages, in reading order."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 600ms, translate 18px over 700ms, ease-out-expo, once",
+        "purpose": "Landing content entering on scroll. Visible without script."
+      },
+      {
         "name": "reduced-motion",
-        "value": "all animation and transition durations 0.01ms",
-        "purpose": "Applied globally under prefers-reduced-motion: reduce."
+        "value": "all animation and transition durations 0.01ms; view transitions 0s",
+        "purpose": "Applied globally under prefers-reduced-motion: reduce; reveals shown, walkthrough skipped."
       }
     ],
     "breakpoints": [
       {
         "name": "sm",
         "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
       },
       {
         "name": "lg",
@@ -335,7 +372,7 @@
       "refersTo": "button",
       "description": "Default action. Sheet fill, strong rule border, 2px corner.",
       "html": "<button class=\"ds-btn\">Find an owner</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, transform 100ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } "
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms, transform 140ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } "
     },
     {
       "name": "Plate Button",
@@ -343,7 +380,7 @@
       "refersTo": "button-plate",
       "description": "The one next action on a screen. Plate yellow with a graphite border.",
       "html": "<button class=\"ds-btn ds-btn-plate\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg>Assign work</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, transform 100ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-btn-plate { background: var(--color-plate); border-color: var(--color-ink); } .ds-btn-plate:hover { background: var(--color-plate-deep); }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms, transform 140ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-btn-plate { background: var(--color-plate); border-color: var(--color-ink); } .ds-btn-plate:hover { background: var(--color-plate-deep); }"
     },
     {
       "name": "Quiet and Danger Buttons",
@@ -351,7 +388,7 @@
       "refersTo": "button-quiet",
       "description": "Quiet for low-weight actions. Danger for destructive ones.",
       "html": "<button class=\"ds-btn ds-btn-quiet\">Cancel</button> <button class=\"ds-btn ds-btn-danger\">Delete unit</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 150ms, border-color 150ms, transform 100ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-btn-quiet { border-color: transparent; background: transparent; } .ds-btn-quiet:hover { background: var(--color-rail); border-color: transparent; } .ds-btn-danger { color: var(--color-redline-ink); border-color: var(--color-redline-ink); } .ds-btn-danger:hover { background: var(--color-redline-wash); border-color: var(--color-redline-ink); }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-rule-strong); border-radius: 2px; background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms, transform 140ms; } .ds-btn:hover { border-color: var(--color-ink); background: #fff; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-btn-quiet { border-color: transparent; background: transparent; } .ds-btn-quiet:hover { background: var(--color-rail); border-color: transparent; } .ds-btn-danger { color: var(--color-redline-ink); border-color: var(--color-redline-ink); } .ds-btn-danger:hover { background: var(--color-redline-wash); border-color: var(--color-redline-ink); }"
     },
     {
       "name": "Field",
@@ -373,9 +410,9 @@
       "name": "Navigation Items",
       "kind": "nav",
       "refersTo": "nav-item",
-      "description": "Rail rows. The current page is solid graphite; counts are ink badges.",
+      "description": "Rail rows. The current page is solid graphite; counts are ink badges. No background transition: the current highlight moves instantly.",
       "html": "<nav class=\"ds-rail\"><a class=\"ds-nav-item\" aria-current=\"page\" href=\"#\">Load</a><a class=\"ds-nav-item\" href=\"#\">Tasks</a><a class=\"ds-nav-item\" href=\"#\"><span style=\"flex:1\">Approvals</span><span class=\"ds-nav-count\">7</span></a></nav>",
-      "css": ".ds-rail { width: 14rem; padding: 0.5rem; background: var(--color-rail); border-right: 1px solid var(--color-rule-strong); } .ds-nav-item { display: flex; align-items: center; gap: 0.5rem; height: 1.875rem; padding: 0 0.5rem; border-radius: 2px; color: var(--color-ink-2); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; text-decoration: none; transition: background-color 120ms; } .ds-nav-item:hover { background: rgb(24 33 29 / 0.06); color: var(--color-ink); } .ds-nav-item:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-nav-item[aria-current=page] { background: var(--color-ink); color: var(--color-sheet); font-weight: 600; } .ds-nav-count { padding: 0 0.25rem; border-radius: 2px; background: var(--color-ink); color: var(--color-sheet); font-family: var(--font-cond); font-size: 0.75rem; font-weight: 700; line-height: 1rem; }"
+      "css": ".ds-rail { width: 14rem; padding: 0.5rem; background: var(--color-rail); border-right: 1px solid var(--color-rule-strong); } .ds-nav-item { display: flex; align-items: center; gap: 0.5rem; height: 1.875rem; padding: 0 0.5rem; border-radius: 2px; color: var(--color-ink-2); font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 500; text-decoration: none; } .ds-nav-item:hover { background: rgb(24 33 29 / 0.06); color: var(--color-ink); } .ds-nav-item:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; } .ds-nav-item[aria-current=page] { background: var(--color-ink); color: var(--color-sheet); font-weight: 600; } .ds-nav-count { padding: 0 0.25rem; border-radius: 2px; background: var(--color-ink); color: var(--color-sheet); font-family: var(--font-cond); font-size: 0.75rem; font-weight: 700; line-height: 1rem; }"
     },
     {
       "name": "Title Block",
@@ -400,6 +437,14 @@
       "description": "Load against a limit on one line: ink up to the limit, a tick at the limit, red hatch past it.",
       "html": "<span class=\"ds-beam\"><span class=\"ds-beam-in\" style=\"width:66.7%\"></span><span class=\"ds-beam-over\" style=\"left:66.7%;width:22%\"></span><span class=\"ds-beam-cap\" style=\"left:66.7%\"></span></span>",
       "css": ".ds-beam { position: relative; display: block; width: 12rem; height: 10px; border: 1px solid var(--color-rule-strong); background: var(--color-sheet); } .ds-beam-in { position: absolute; top: 0; bottom: 0; left: 0; background: var(--color-ink); } .ds-beam-over { position: absolute; top: 0; bottom: 0; background-color: var(--color-redline-wash); background-image: repeating-linear-gradient(-45deg, var(--color-redline) 0 1.5px, transparent 1.5px 5px); } .ds-beam-cap { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px solid var(--color-ink); }"
+    },
+    {
+      "name": "Tooltip",
+      "kind": "custom",
+      "refersTo": "overlay",
+      "description": "The one tooltip for any [data-tip] element: graphite, fixed, grows toward the window middle.",
+      "html": "<span class=\"ds-tip\" role=\"tooltip\">Tue 24 Nov: 10.5h against 8h</span>",
+      "css": ".ds-tip { display: inline-block; max-width: 18rem; padding: 0.3125rem 0.5rem; border-radius: 2px; background: var(--color-ink); color: var(--color-sheet); font-family: var(--font-sans); font-size: 0.75rem; line-height: 1rem; box-shadow: 0 1px 2px rgb(24 33 29 / 0.08), 0 12px 28px -10px rgb(24 33 29 / 0.3); animation: ds-tip-in 140ms cubic-bezier(0.16, 1, 0.3, 1); } @keyframes ds-tip-in { from { opacity: 0; translate: 0 3px; } } @media (prefers-reduced-motion: reduce) { .ds-tip { animation: none; } }"
     }
   ],
   "narrative": {
@@ -411,7 +456,8 @@
       "A title block opens every page and holds every summary number.",
       "States are printed marks, never colour alone.",
       "One type family in two widths, on a fixed rem scale.",
-      "1px rules, square sheets, 2px corners on controls, flat surfaces."
+      "1px rules, square sheets, 2px corners on controls, flat surfaces.",
+      "Motion settles and never performs: things arrive with one deceleration and leave faster, and no figure ever animates through false values."
     ],
     "rules": [
       {
@@ -446,13 +492,18 @@
       },
       {
         "name": "The Flat Sheet Rule",
-        "body": "Nothing on the sheet casts a shadow. Only an overlay that sits above the page does.",
+        "body": "Nothing on the sheet casts a shadow. Only an overlay that sits above the page does. Product images are framed with a 1px graphite rule, never a drop shadow.",
         "section": "elevation"
       },
       {
         "name": "The Printed Marks Rule",
         "body": "A state is a mark that reads without colour: red diagonal hatch for excess, grey hatch for leave and holidays, solid ink for logged hours, grey fill for planned hours, yellow fill for a proposed assignment, a dashed outline only for something pending, an ink outline for a state worth noticing that is neither a limit nor pending, strike-through for done.",
         "section": "shapes"
+      },
+      {
+        "name": "The True Figure Rule",
+        "body": "An operational figure is printed at its true value from the first frame. No count-up, no tweening of numbers: a count-up shows false intermediate values (such as \"4 of 5\" beside a chart that shows 7 of 8). Bars may rise; figures do not move.",
+        "section": "components"
       }
     ],
     "dos": [
@@ -461,7 +512,10 @@
       "Do draw load with the load chart components at every scale, with the capacity line at 1.5px and excess hatched red above it.",
       "Do give every state a printed mark that reads without colour, and pair any red text with weight 600 or a mark.",
       "Do keep sheets square with 1px rules, and controls at a 2px corner.",
-      "Do keep state transitions between 100ms and 200ms, let load bars rise once on first paint, and honour reduced motion everywhere.",
+      "Do use the three motion durations (fast 140ms, state 220ms, page 360ms) with the expo ease out, let load bars rise once on first paint, and honour reduced motion everywhere.",
+      "Do show every figure at its true value from the first frame.",
+      "Do keep content that reveals on scroll visible without script.",
+      "Do capture product images from the app at their displayed width at 2x, with a 390px phone variant, the pinned demo date, a `.webp.json` provenance sidecar, and a new versioned path for every recapture.",
       "Do keep yellow to a page's primary action in its title block and the first item in a list of decisions.",
       "Do pin the name column and open on the current day or week when a chart scrolls sideways on a narrow screen."
     ],
@@ -473,7 +527,10 @@
       "Don't use a dashed outline for anything except something pending.",
       "Don't add shadows to anything on the sheet, or gradient fills to any surface.",
       "Don't use a serif, a monospace, or uppercase tracked labels.",
-      "Don't round anything past 3px."
+      "Don't round anything past 3px.",
+      "Don't animate numbers: no count-ups on operational figures.",
+      "Don't put a background transition on navigation items, or animate the rail between pages.",
+      "Don't frame product images with a drop shadow."
     ]
   }
 }
